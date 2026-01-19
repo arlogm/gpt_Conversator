@@ -1,0 +1,63 @@
+﻿<Window x:Class="GptConversator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GptConversator"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid HorizontalAlignment="Left" Margin="29,68,0,0" VerticalAlignment="Top">
+            <Label x:Name="Main_Label"  Content="Sin audio iniciado." HorizontalAlignment="Left" Margin="315,0,0,0" VerticalAlignment="Top" Height="29" Width="314"/>
+            <Button x:Name="btn_Enviar" Content="Enviar" Click="Enviar_Click" HorizontalAlignment="Left" BorderBrush="Blue" BorderThickness="6,1,1,1" Margin="0,240,0,0" VerticalAlignment="Top" Height="44" Width="104"
+                />
+            <Button
+                x:Name="btn_Record"
+                Width="80"
+                Height="80"
+                Background="Gray"
+                BorderBrush="Black"
+                BorderThickness="2"
+                PreviewMouseDown="btn_click"
+                PreviewMouseUp="btn_soltar" Margin="331,34,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <!-- Círculo exterior -->
+                            <Ellipse
+                                Fill="{TemplateBinding Background}"
+                                Stroke="{TemplateBinding BorderBrush}"
+                                StrokeThickness="{TemplateBinding BorderThickness}" />
+
+                            <!-- Círculo rojo central -->
+                            <Ellipse x:Name="Centro"
+                                Width="20"
+                                Height="20"
+                                Fill="Red"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- ESTADO PRESIONADO -->
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Centro"
+                                    Property="Width"
+                                    Value="30"/>
+                                <Setter TargetName="Centro"
+                                    Property="Height"
+                                    Value="30"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Label x:Name="msg_txt"  Content="" HorizontalAlignment="Left" Margin="122,245,0,0" VerticalAlignment="Top" Height="67" Width="350"/>
+
+
+        </Grid>
+
+
+    </Grid>
+</Window>
